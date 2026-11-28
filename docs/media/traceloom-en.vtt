@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.042
+A tide chart lands on your desk. What height did the water reach three hours into the day?
+
+2
+00:00:06.042 --> 00:00:12.042
+Open the ledger in TraceLoom. Recover the rust-colored line, then move the probe along it.
+
+3
+00:00:12.042 --> 00:00:19.667
+Near hour three, the water stands at 2.57 metres. The ink is visible right under the probe.
+
+4
+00:00:19.667 --> 00:00:27.542
+Just past noon, a fold covers the curve. TraceLoom bridges the gap and marks 1.64 metres as inferred.
+
+5
+00:00:27.542 --> 00:00:33.958
+A trained color model scores the pixels. A path search follows the curve across neighboring columns.
+
+6
+00:00:33.958 --> 00:00:40.583
+Now follow the blue ink. Two instrument traces split here, and both use exactly the same color.
+
+7
+00:00:40.583 --> 00:00:47.542
+Place one anchor on the upper branch. Watch the recovered path switch, carrying that choice across the chart.
+
+8
+00:00:47.542 --> 00:00:53.042
+Download the CSV. Each row carries its coordinates and the evidence behind them.
+
+9
+00:00:53.042 --> 00:00:58.500
+Take a chart off the page, keep its evidence, and put the numbers to work.

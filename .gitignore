@@ -1,0 +1,6 @@
+.DS_Store
+internal/
+CHECKPOINT.md
+node_modules/
+*.pyc
+__pycache__/

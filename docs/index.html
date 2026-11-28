@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#143b35" />
+    <meta
+      name="description"
+      content="Recover a printed chart as a readable, calibrated dataset with local machine learning."
+    />
+    <title>TraceLoom — Chart recovery studio</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#workbench">Skip to workbench</a>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="./"
+          ><img src="mark.svg" width="34" height="34" alt="" />TraceLoom</a
+        ><span class="brand-rule"></span
+        ><span class="brand-type">CHART DIGITIZER</span
+        ><a class="walkthrough" href="media/traceloom-demo.mp4"
+          ><span aria-hidden="true">▷</span> Watch walkthrough</a
+        ><button class="header-link" id="method">
+          Model notes <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </header>
+    <main id="workbench">
+      <section class="intro">
+        <div>
+          <h1>Chart recovery studio<span>.</span></h1>
+          <p>
+            Turn a printed line into a dataset you can read, check and export.
+          </p>
+        </div>
+        <button class="import-btn" id="import">
+          <span aria-hidden="true">↑</span> Import image</button
+        ><input
+          id="upload"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          hidden
+        />
+      </section>
+      <div class="workspace">
+        <section class="viewer panel" aria-labelledby="specimen-title">
+          <div class="viewer-head">
+            <div>
+              <div class="eyebrow" id="caption">Synthetic coastal survey</div>
+              <h2 id="specimen-title">Estuary tide ledger</h2>
+            </div>
+            <div class="segment" aria-label="Plot view">
+              <button id="source-view" aria-pressed="true">Source</button
+              ><button id="recovered-view" aria-pressed="false" disabled>
+                Recovered
+              </button>
+            </div>
+          </div>
+          <figure class="sheet">
+            <div class="sheet-top">
+              <span id="axis-y-title">WATER LEVEL (m)</span
+              ><span id="sheet-size"></span>
+            </div>
+            <div class="plot-row">
+              <div class="vaxis" id="y-ticks" aria-hidden="true"></div>
+              <canvas
+                id="plot"
+                tabindex="0"
+                aria-label="Chart image. Arrow keys move the cursor. Enter selects a point when a placement tool is active."
+                aria-describedby="plot-help"
+              ></canvas>
+            </div>
+            <div class="xaxis" id="x-ticks" aria-hidden="true"></div>
+            <figcaption id="axis-x-title">TIME (h)</figcaption>
+          </figure>
+          <div class="legend" id="legend">
+            <span><i class="line ink"></i> Source ink</span
+            ><span id="legend-extra" hidden
+              ><i class="line recovered"></i> Recovered trace</span
+            ><span id="legend-gap" hidden
+              ><i class="line inferred"></i> Inferred span</span
+            >
+          </div>
+          <div class="probe-bar">
+            <label for="probe">Data probe</label
+            ><input
+              id="probe"
+              type="range"
+              min="0"
+              value="0"
+              max="447"
+              disabled
+            /><output for="probe" id="probe-value"
+              >Run recovery to explore values.</output
+            >
+          </div>
+        </section>
+        <aside class="controls panel" aria-labelledby="tools-title">
+          <div class="panel-heading">
+            <span class="tool-symbol" aria-hidden="true">⌁</span>
+            <h2 id="tools-title">Recovery tools</h2>
+          </div>
+          <label class="field-title" for="sample-select">Source image</label
+          ><select id="sample-select">
+            <option value="tide">Estuary tide ledger</option>
+            <option value="crossing">Crossing traces</option>
+          </select>
+          <div class="control-divider"></div>
+          <div class="field-title">Trace ink</div>
+          <div class="ink-control">
+            <span class="swatch" id="swatch"></span><span id="ink-code"></span
+            ><button id="pick">Pick ink</button>
+          </div>
+          <button id="recover" class="primary">
+            <span aria-hidden="true">⌁</span> Recover trace
+          </button>
+          <button id="anchor" class="secondary" disabled>
+            <span aria-hidden="true">⌖</span> Place anchor</button
+          ><button id="clear-anchor" class="text-btn" hidden>
+            Remove anchor
+          </button>
+          <p class="help" id="plot-help" role="status" aria-live="polite">
+            Select a trace to recover its readings across the plot.
+          </p>
+          <details id="calibration">
+            <summary>Axis calibration</summary>
+            <form id="axis-form">
+              <div class="axis-grid">
+                <label
+                  >X start<input
+                    id="xMin"
+                    type="number"
+                    step="any"
+                    required /></label
+                ><label
+                  >X end<input id="xMax" type="number" step="any" required
+                /></label>
+                <label
+                  >Y bottom<input
+                    id="yMin"
+                    type="number"
+                    step="any"
+                    required /></label
+                ><label
+                  >Y top<input id="yMax" type="number" step="any" required
+                /></label>
+              </div>
+              <button class="compact" type="submit">Apply axes</button>
+            </form>
+            <button id="crop" class="text-btn">Crop plot area</button
+            ><button id="uncrop" class="text-btn" hidden>
+              Restore full image
+            </button>
+          </details>
+        </aside>
+      </div>
+      <section class="dataset panel" aria-labelledby="dataset-title">
+        <div class="data-head">
+          <div>
+            <div class="eyebrow">Data output</div>
+            <h2 id="dataset-title">Recovered readings</h2>
+          </div>
+          <button class="download" id="export" disabled>
+            <span aria-hidden="true">↓</span> Download CSV
+          </button>
+        </div>
+        <p id="data-status" role="status" aria-live="polite">
+          Recover the trace to inspect its values and evidence.
+        </p>
+        <div id="records" hidden>
+          <div class="metrics" id="metrics"></div>
+          <details id="table-details">
+            <summary>Browse all readings</summary>
+            <div
+              class="table-scroll"
+              tabindex="0"
+              aria-label="Recovered readings"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th id="x-header" scope="col">X</th>
+                    <th id="y-header" scope="col">Y</th>
+                    <th scope="col">Evidence</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <footer>
+        <span>TraceLoom</span
+        ><span>Local inference · Linear-axis line charts</span>
+      </footer>
+    </main>
+    <dialog id="notes">
+      <div class="dialog-title">
+        <div>
+          <div class="eyebrow">Model notes</div>
+          <h2>How recovery works</h2>
+        </div>
+        <button id="close-notes" aria-label="Close model notes">×</button>
+      </div>
+      <p>
+        A logistic classifier scores each pixel against your selected ink. It
+        was trained on 12,000 synthetic color pairs. Viterbi sequence inference
+        follows the most coherent line across those scores.
+      </p>
+      <p>
+        Every reading carries evidence. Across a fully covered span, TraceLoom
+        interpolates between the surrounding observations. An anchor gives the
+        model a known point, including at a same-ink crossing.
+      </p>
+      <p>
+        On 24 held-out synthetic tide charts, mean absolute vertical error was
+        <strong>0.558 px</strong> across 5,760 columns. Independent
+        nearest-color extraction with gap interpolation scored
+        <strong>10.752 px</strong>. Inside the 479 masked columns alone the
+        errors were 3.688 px and 3.514 px, respectively.
+      </p>
+      <p>
+        For your own image, crop to its plotting area and set the linear axis
+        bounds. Images and inference stay in this tab.
+      </p>
+      <p>
+        <a href="https://github.com/FENGJIA666/traceloom#method"
+          >Read the method</a
+        >
+        ·
+        <a href="https://github.com/FENGJIA666/traceloom/tree/main/tests"
+          >Inspect the tests</a
+        >
+      </p>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
